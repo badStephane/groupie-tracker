@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Groupie</title>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <ul>
+                <li class="header"><a class="active" href="/">Groupie Tracker</a></li>
+                <li class="menu"><a href="#home">Artists</a></li>
+                <li class="menu"><a href="#news">Locations</a></li>
+                <li class="menu"><a href="#contact">Dates</a></li>
+              </ul>
+        </div>
+    </header>
+    
+    <table>
+        <th>
+            {{range .}}
+                <img src="{{.Image}}" alt="">
+            {{end}}
+        </th>
+    </table>
+    
+</body>
+</html>

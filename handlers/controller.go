@@ -13,18 +13,21 @@ var Locations MyLocations
 var Dates MyDates
 var Relations MyRelations
 
+
+
 func GetArtistData() error {
-	resp, err := http.Get(baseUrl + "/artists")
+	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
 	if err != nil {
-		return errors.New("Error by get")
+		return errors.New("error by get")
 	}
 	defer resp.Body.Close()
 
-	bytes, err := ioutil.ReadAll(resp.Body)
+	body, err := ioutil.ReadAll(resp.Body)
 	if err != nil {
-		return errors.New("Error by ReadAll")
+		return errors.New("error by ReadAll")
 	}
-	json.Unmarshal(bytes, &Artist)
+	fmt.Println(body)
+	json.Unmarshal(body, &Artist)
 	fmt.Println(Artist)
 	return nil
 }

@@ -1,6 +1,8 @@
 package handlers
 
 import (
+	"encoding/json"
+	"io/ioutil"
 	"log"
 	"net/http"
 	"text/template"
@@ -13,31 +15,37 @@ type err struct {
 }
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
+
 	if r.URL.Path != "/" {
 		ErrorHandler(404, w, r)
 		return
 	}
 
-	files := []string{
-		"./templates/index.html",
-		"./templates/base-layout.html",
+	tmpl, err := template.ParseFiles("./templates/artist.html")
+	if err != nil {
+		ErrorHandler(500, w, r)
+		return
 	}
 
-	tmpl, err := template.ParseFiles(files...)
+	response, err := http.Get(baseUrl + "artists")
 	if err != nil {
-		ErrorHandler(500, w, r)
-		log.Println(err.Error())
-		return
+		log.Fatal(err)
 	}
-	err = tmpl.Execute(w, nil)
+	defer response.Body.Close()
+
+	body, err := ioutil.ReadAll(response.Body)
 	if err != nil {
-		log.Println(err.Error())
-		ErrorHandler(500, w, r)
-		return
+		log.Fatal(err)
 	}
+
+	json.Unmarshal(body, &Artist)
+
+	tmpl.Execute(w, Artist)
+
 }
 
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
+
 	var text, description string
 	switch num {
 	case 405:
@@ -53,11 +61,7 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 		text = "Internal Server Error."
 		description = "Something unexpected happened on the server."
 	}
-	files := []string{
-		"./templates/index.html",
-		"./templates/base-layout.html",
-	}
-	t, e := template.ParseFiles(files...)
+	t, e := template.ParseFiles("./templates/error.html")
 	if e != nil {
 		http.Error(w, "Internal Server Error", 500)
 		return
