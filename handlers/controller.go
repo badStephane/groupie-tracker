@@ -3,6 +3,7 @@ package handlers
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/ioutil"
 	"net/http"
 )
@@ -13,7 +14,7 @@ var Dates MyDates
 var Relations MyRelations
 
 func GetArtistData() error {
-	resp, err := http.Get(baseUrl + "/artist")
+	resp, err := http.Get(baseUrl + "/artists")
 	if err != nil {
 		return errors.New("Error by get")
 	}
@@ -24,5 +25,6 @@ func GetArtistData() error {
 		return errors.New("Error by ReadAll")
 	}
 	json.Unmarshal(bytes, &Artist)
+	fmt.Println(Artist)
 	return nil
 }

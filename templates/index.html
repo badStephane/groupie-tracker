@@ -3,5 +3,11 @@
 {{define "title"}}Homepage | Groupie Tracker{{end}}
 
 {{define "main"}}
-<h1>Homepage</h1>
+<h1>Artists</h1>
+{{range .}}
+    <ul>
+        <a href=""><img src=" {{.Image}}" alt="" style="border-radius: 30px;"></a>
+    </ul>
+    
+{{end}}
 {{end}}
