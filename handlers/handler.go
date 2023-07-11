@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"log"
 	"net/http"
 	"text/template"
 )
@@ -18,17 +19,19 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	files := []string{
-		"/home/student/groupie-tracker/templates/index.html",
-		"/home/student/groupie-tracker/templates/base-layout.html",
+		"./templates/index.html",
+		"./templates/base-layout.html",
 	}
 
 	tmpl, err := template.ParseFiles(files...)
 	if err != nil {
 		ErrorHandler(500, w, r)
+		log.Println(err.Error())
 		return
 	}
 	err = tmpl.Execute(w, nil)
 	if err != nil {
+		log.Println(err.Error())
 		ErrorHandler(500, w, r)
 		return
 	}
@@ -50,7 +53,11 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 		text = "Internal Server Error."
 		description = "Something unexpected happened on the server."
 	}
-	t, e := template.ParseFiles("./templates/error.html")
+	files := []string{
+		"./templates/index.html",
+		"./templates/base-layout.html",
+	}
+	t, e := template.ParseFiles(files...)
 	if e != nil {
 		http.Error(w, "Internal Server Error", 500)
 		return
