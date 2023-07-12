@@ -5,6 +5,7 @@ import (
 	"io/ioutil"
 	"log"
 	"net/http"
+	"strconv"
 	"text/template"
 )
 
@@ -14,6 +15,17 @@ type err struct {
 	ErrorDescription string
 }
 
+func ArtistHandler(w http.ResponseWriter, r *http.Request){
+	tmpl, err := template.ParseFiles("./templates/artist.html")
+	if err != nil{
+		ErrorHandler(404, w, r)
+		return
+	}
+	id, _ := strconv.Atoi(r.URL.Query()["id"][0])
+
+	tmpl.Execute(w, Artist[id-1])
+}
+
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	if r.URL.Path != "/" {
@@ -21,7 +33,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	tmpl, err := template.ParseFiles("./templates/artist.html")
+	tmpl, err := template.ParseFiles("./templates/index.html")
 	if err != nil {
 		ErrorHandler(500, w, r)
 		return

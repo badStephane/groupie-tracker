@@ -4,28 +4,23 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../static/style.css">
     <title>Groupie</title>
 </head>
 <body>
-    <header>
-        <div class="navbar">
-            <ul>
-                <li class="header"><a class="active" href="/">Groupie Tracker</a></li>
-                <li class="menu"><a href="#home">Artists</a></li>
-                <li class="menu"><a href="#news">Locations</a></li>
-                <li class="menu"><a href="#contact">Dates</a></li>
-              </ul>
-        </div>
-    </header>
-    
-    <table>
-        <th>
-            {{range .}}
-                <img src="{{.Image}}" alt="">
+    <div id="containerArtist">
+        <div><img src="{{.Image}}" alt=""></div>
+        <div>
+            <p>Name : {{.Name}}</p>
+            <p>Members</p>
+            {{range .Members}}
+                <p>{{.}}</p>
             {{end}}
-        </th>
-    </table>
-    
+            <p>Creation date : {{.CreationDate}}</p>
+            <p>First Album:    {{.FirstAlbum}}</p>
+            <p>Locations:      {{.Locations}}</p>
+            <p>Concert Dates:  {{.ConcertDates}}</p>
+            <p>Relations:      {{.Relations}}</p>
+        </div>
+    </div>
 </body>
 </html>
