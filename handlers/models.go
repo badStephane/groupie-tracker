@@ -15,29 +15,23 @@ type MyArtist struct {
 }
 
 type MyLocation struct {
-	ID        int      `json:"id"`
-	Locations []string `json:"locations"`
-	Dates     string   `json:"dates"`
+	Index []struct {
+		ID        int      `json:"id"`
+		Locations []string `json:"locations"`
+		Dates     string   `json:"dates"`
+	} `json:"index"`
 }
 
 type MyDate struct {
-	ID    int      `json:"id"`
-	Dates []string `json:"dates"`
+	Index []struct {
+		ID    int      `json:"id"`
+		Dates []string `json:"dates"`
+	} `json:"index"`
 }
 
 type MyRelation struct {
-	ID             int                 `json:"id"`
-	DatesLocations map[string][]string `json:"datesLocations"`
-}
-
-type MyDates struct {
-	Index []MyDate `json:"index"`
-}
-
-type MyRelations struct {
-	Index []MyRelation `json:"index"`
-}
-
-type MyLocations struct {
-	Index []MyLocation `json:"index"`
+	Index []struct {
+		ID             int                 `json:"id"`
+		DatesLocations map[string][]string `json:"datesLocations"`
+	} `json:"index"`
 }

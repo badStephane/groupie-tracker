@@ -9,25 +9,22 @@ import (
 )
 
 var Artist []MyArtist
-var Locations MyLocations
-var Dates MyDates
-var Relations MyRelations
-
-
+var Locations MyLocation
+var Dates MyDate
+var Relations MyRelation
 
 func GetArtistData() error {
-	resp, err := http.Get("https://groupietrackers.herokuapp.com/api/artists")
+	resp, err := http.Get(baseUrl + "/artists")
 	if err != nil {
-		return errors.New("error by get")
+		return errors.New("Error by get")
 	}
 	defer resp.Body.Close()
 
-	body, err := ioutil.ReadAll(resp.Body)
+	bytes, err := ioutil.ReadAll(resp.Body)
 	if err != nil {
-		return errors.New("error by ReadAll")
+		return errors.New("Error by ReadAll")
 	}
-	fmt.Println(body)
-	json.Unmarshal(body, &Artist)
+	json.Unmarshal(bytes, &Artist)
 	fmt.Println(Artist)
 	return nil
 }

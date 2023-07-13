@@ -1,24 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Groupie</title>
-</head>
-<body>
-    <div id="containerArtist">
-        <div><img src="{{.Image}}" alt=""></div>
-        <div>
-            <p>Name : {{.Name}}</p>
-            <p>Members</p>
-            {{range .Members}}
-                <p>{{.}}</p>
-            {{end}}
-            <p>Creation date : {{.CreationDate}}</p>
-            <p>First Album:    {{.FirstAlbum}}</p>
-            <p>Locations:      {{.Locations}}</p>
-            <p>Concert Dates:  {{.ConcertDates}}</p>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Faster+One&family=Monoton&family=Oswald&display=swap" rel="stylesheet"> 
+        <link rel="shortcut icon" href="/ui/static/favicon.ico">
+        <link rel="stylesheet" href="../static/style.css">
+        <title>Artist | Groupie Tracker</title>
+    </head>
+    <body>
+        <header>
+            <div class="navbar">
+                <ul>
+                    <li class="header"><a class="active" href="/">Groupie Tracker</a></li>
+                    <li class="menu"><a href="#home">Artists</a></li>
+                    <li class="menu"><a href="#news">Locations</a></li>
+                    <li class="menu"><a href="#contact">Dates</a></li>
+                  </ul>
+            </div>
+        </header>
+        <h1>Groupie Tracker</h1>
+    <div>
+        <nav>
+            <a class="link" href="/">⬅</a>
+        </nav>
+        <h2>{{.Name}}</h2>
+        <div id="members" class=" ">
+          <img src="{{.Image}}" alt="Group/Artist image">
+          <br>
+          <h2>Members</h2>
+          {{range $key, $value := .Members}}
+            <p>{{$value}}</p>
+          {{end}}
+        </div>
+        <div id="creation" class=" ">
+          <hr>
+          <h2>Creation Date</h2>
+          <p>{{.CreationDate}}</p>
+        </div>
+        <div id="album" class=" ">
+          <hr>
+          <h2>First Album</h2>
+         <p>{{.FirstAlbum}}</p>
+        </div>
+        <div id="locations" class=" ">
+            <hr>
+            <h2>Locations</h2>
+            {{range $key, $value := .Locations}}
+            <p>{{$value}}</p>
+          {{end}}
+          </div>
+          <div id="ConcertDates" class=" ">
+            <hr>
+            <h2>ConcertDates</h2>
+            {{range $key, $value := .ConcertDates}}
+            <p>{{$value}}</p>
+          {{end}}
+          </div>
+          <div id="relations" class=" ">
+            <hr>
+            <h2>Relations</h2>
+            {{range $key, $value := .Relations}}
+            <p>{{$value}}</p>
+          {{end}}
+          </div>
             <p>Relations:      {{.Relations}}</p>
         </div>
     </div>

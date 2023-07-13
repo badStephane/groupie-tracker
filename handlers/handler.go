@@ -15,49 +15,38 @@ type err struct {
 	ErrorDescription string
 }
 
-func ArtistHandler(w http.ResponseWriter, r *http.Request){
+func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("./templates/artist.html")
-	if err != nil{
+	if err != nil {
 		ErrorHandler(404, w, r)
 		return
 	}
 	id, _ := strconv.Atoi(r.URL.Query()["id"][0])
-
 	tmpl.Execute(w, Artist[id-1])
 }
-
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
-
 	if r.URL.Path != "/" {
 		ErrorHandler(404, w, r)
 		return
 	}
-
 	tmpl, err := template.ParseFiles("./templates/index.html")
 	if err != nil {
 		ErrorHandler(500, w, r)
 		return
 	}
-
 	response, err := http.Get(baseUrl + "artists")
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer response.Body.Close()
-
 	body, err := ioutil.ReadAll(response.Body)
 	if err != nil {
 		log.Fatal(err)
 	}
-
 	json.Unmarshal(body, &Artist)
-
 	tmpl.Execute(w, Artist)
-
 }
-
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
-
 	var text, description string
 	switch num {
 	case 405:
