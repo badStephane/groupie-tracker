@@ -23,7 +23,7 @@
             </div>
         </header>
         <h1>Groupie Tracker</h1>
-    <div>
+    <div id="artistcontainer">
         <nav>
             <a class="link" href="/">⬅</a>
         </nav>
@@ -37,38 +37,24 @@
           {{end}}
         </div>
         <div id="creation" class=" ">
-          <hr>
+          <!-- <hr> -->
           <h2>Creation Date</h2>
           <p>{{.CreationDate}}</p>
         </div>
         <div id="album" class=" ">
-          <hr>
+          <!-- <hr> -->
           <h2>First Album</h2>
          <p>{{.FirstAlbum}}</p>
         </div>
-        <div id="locations" class=" ">
-            <hr>
-            <h2>Locations</h2>
-            {{range $key, $value := .Locations}}
-            <p>{{$value}}</p>
-          {{end}}
-          </div>
-          <div id="ConcertDates" class=" ">
-            <hr>
-            <h2>ConcertDates</h2>
-            {{range $key, $value := .ConcertDates}}
-            <p>{{$value}}</p>
-          {{end}}
-          </div>
-          <div id="relations" class=" ">
-            <hr>
-            <h2>Relations</h2>
-            {{range $key, $value := .Relations}}
-            <p>{{$value}}</p>
-          {{end}}
-          </div>
-            <p>Relations:      {{.Relations}}</p>
-        </div>
+        <table>
+          <thead>
+            <tr>Locations</tr>
+            <tr>Dates</tr>
+          </thead>
+          <tbody>
+            
+          </tbody>
+        </table>
     </div>
 </body>
 </html>

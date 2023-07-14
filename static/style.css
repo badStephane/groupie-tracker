@@ -170,3 +170,6 @@ hr {
   width: 10%;
 }
 
+#artistcontainer{
+  flex-wrap: wrap;
+}

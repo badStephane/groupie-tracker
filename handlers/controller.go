@@ -9,9 +9,9 @@ import (
 )
 
 var Artist []MyArtist
-var Locations MyLocation
-var Dates MyDate
-var Relations MyRelation
+var Location MyLocations
+var Date MyDate
+var Relation MyRelation
 
 func GetArtistData() error {
 	resp, err := http.Get(baseUrl + "/artists")
