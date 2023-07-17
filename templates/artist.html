@@ -46,20 +46,29 @@
           <h2>First Album</h2>
          <p>{{.FirstAlbum}}</p>
         </div>
-        <div id="locations" class=" ">
-            <hr>
-            <h2>Locations</h2>
-            {{range $key, $value := .Locations}}
-            <p>{{$value}}</p>
-          {{end}}
+        <div id="concert" class=" ">
+          <hr>
+          <h2>Concert</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>City-Country</th>
+                <th>Dates</th>
+              </tr>
+            </thead>
+              {{range $key, $value := .Relation}}
+              <tbody>
+                {{range $k, $v := $value}}
+                <tr>
+                  <td>{{$key}}</td>
+                  <td>{{$v}}</td>
+                </tr>
+                {{end}}
+              </tbody>
+              {{end}}
+          </table>
           </div>
-          <div id="ConcertDates" class=" ">
-            <hr>
-            <h2>ConcertDates</h2>
-            {{range $key, $value := .ConcertDates}}
-            <p>{{$value}}</p>
-          {{end}}
-          </div>
+          <br>
         </div>
     </div>
 </body>

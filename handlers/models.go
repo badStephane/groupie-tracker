@@ -21,8 +21,7 @@ type ArtistDetails struct {
 	Members      []string `json:"members"`
 	CreationDate int      `json:"creationDate"`
 	FirstAlbum   string   `json:"firstAlbum"`
-	Locations    []string   `json:"locations"`
-	ConcertDates []string   `json:"concertDates"`
+	Relation map[string][]string
 }
 
 type MyLocation struct {

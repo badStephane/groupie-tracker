@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"net/http"
+	"path"
 	"strconv"
 	"text/template"
 )
@@ -12,28 +13,28 @@ type err struct {
 	ErrorDescription string
 }
 
-
-
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("./templates/artist.html")
 	if err != nil {
 		ErrorHandler(404, w, r)
 		return
 	}
-	id, _ := strconv.Atoi(r.URL.Query()["id"][0])
-	id--
+
+	id, _ := strconv.Atoi(path.Base(r.URL.String()))
+	if id < 0 || id > len(Artist) {
+		ErrorHandler(400, w, r)
+		return
+	}
 	GetArtistData()
-	GetDatesData()
-	GetLocationsData()
+	GetRelationData()
 	artists := ArtistDetails{
-		ID: id,
-		Image: Artist[id].Image,
-		Name: Artist[id].Name,
-		Members: Artist[id].Members,
-		FirstAlbum: Artist[id].FirstAlbum,
+		ID:           id,
+		Image:        Artist[id].Image,
+		Name:         Artist[id].Name,
+		Members:      Artist[id].Members,
+		FirstAlbum:   Artist[id].FirstAlbum,
 		CreationDate: Artist[id].CreationDate,
-		Locations: Location.Index[id].Locations,
-		ConcertDates: Dates.Index[id].Dates,
+		Relation:     Relation.Index[id].DatesLocations,
 	}
 	tmpl.Execute(w, artists)
 }
@@ -75,4 +76,23 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(num)
 	t.Execute(w, err{ErrorNumber: num, ErrorData: text, ErrorDescription: description})
+}
+
+func DatesHandler(w http.ResponseWriter, r *http.Request){
+
+}
+
+func LocationsHandler(w http.ResponseWriter, r *http.Request){
+	if r.URL.Path != "/location" {
+		ErrorHandler(404, w, r)
+		return
+	}
+	tmpl, err := template.ParseFiles("./templates/locations.html")
+	if err != nil{
+		ErrorHandler(400, w, r)
+		return
+	}
+	GetLocationsData()
+
+	tmpl.Execute(w, Location)
 }
