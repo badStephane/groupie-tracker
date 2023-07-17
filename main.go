@@ -15,8 +15,6 @@ func main() {
 
 	mux.HandleFunc("/", handlers.HomeHandler)
 	mux.HandleFunc("/artist/", handlers.ArtistHandler)
-	mux.HandleFunc("/location", handlers.LocationsHandler)
-	mux.HandleFunc("/date", handlers.DatesHandler)
 
 	// listen Server here
 	fmt.Printf("starting server on http://localhost:8080\n")

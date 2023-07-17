@@ -7,12 +7,14 @@ import (
 	"text/template"
 )
 
+//erro struc
 type err struct {
 	ErrorNumber      int
 	ErrorData        string
 	ErrorDescription string
 }
 
+//display information on a specific artist
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("./templates/artist.html")
 	if err != nil {
@@ -45,6 +47,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, artists)
 }
 
+//load home page with all artists data
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		ErrorHandler(404, w, r)
@@ -59,6 +62,7 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 
 	tmpl.Execute(w, Artist)
 }
+//Handling all errors
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	var text, description string
 	switch num {
@@ -82,23 +86,4 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(num)
 	t.Execute(w, err{ErrorNumber: num, ErrorData: text, ErrorDescription: description})
-}
-
-func DatesHandler(w http.ResponseWriter, r *http.Request) {
-
-}
-
-func LocationsHandler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/location" {
-		ErrorHandler(404, w, r)
-		return
-	}
-	tmpl, err := template.ParseFiles("./templates/locations.html")
-	if err != nil {
-		ErrorHandler(400, w, r)
-		return
-	}
-	GetLocationsData()
-
-	tmpl.Execute(w, Location)
 }
