@@ -1,9 +1,6 @@
 package handlers
 
 import (
-	"encoding/json"
-	"io/ioutil"
-	"log"
 	"net/http"
 	"strconv"
 	"text/template"
@@ -15,6 +12,8 @@ type err struct {
 	ErrorDescription string
 }
 
+
+
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("./templates/artist.html")
 	if err != nil {
@@ -22,8 +21,23 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id, _ := strconv.Atoi(r.URL.Query()["id"][0])
-	tmpl.Execute(w, Artist[id-1])
+	id--
+	GetArtistData()
+	GetDatesData()
+	GetLocationsData()
+	artists := ArtistDetails{
+		ID: id,
+		Image: Artist[id].Image,
+		Name: Artist[id].Name,
+		Members: Artist[id].Members,
+		FirstAlbum: Artist[id].FirstAlbum,
+		CreationDate: Artist[id].CreationDate,
+		Locations: Location.Index[id].Locations,
+		ConcertDates: Dates.Index[id].Dates,
+	}
+	tmpl.Execute(w, artists)
 }
+
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		ErrorHandler(404, w, r)
@@ -34,16 +48,8 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(500, w, r)
 		return
 	}
-	response, err := http.Get(baseUrl + "artists")
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer response.Body.Close()
-	body, err := ioutil.ReadAll(response.Body)
-	if err != nil {
-		log.Fatal(err)
-	}
-	json.Unmarshal(body, &Artist)
+	GetArtistData()
+
 	tmpl.Execute(w, Artist)
 }
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
