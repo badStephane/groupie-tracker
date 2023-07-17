@@ -19,8 +19,12 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(404, w, r)
 		return
 	}
-
-	id, _ := strconv.Atoi(path.Base(r.URL.String()))
+	base := path.Base(r.URL.String())
+	id, err := strconv.Atoi(base)
+	if err != nil {
+		ErrorHandler(404, w, r)
+		return
+	}
 	if id < 0 || id > len(Artist) {
 		ErrorHandler(400, w, r)
 		return
@@ -78,17 +82,17 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	t.Execute(w, err{ErrorNumber: num, ErrorData: text, ErrorDescription: description})
 }
 
-func DatesHandler(w http.ResponseWriter, r *http.Request){
+func DatesHandler(w http.ResponseWriter, r *http.Request) {
 
 }
 
-func LocationsHandler(w http.ResponseWriter, r *http.Request){
+func LocationsHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/location" {
 		ErrorHandler(404, w, r)
 		return
 	}
 	tmpl, err := template.ParseFiles("./templates/locations.html")
-	if err != nil{
+	if err != nil {
 		ErrorHandler(400, w, r)
 		return
 	}
