@@ -25,10 +25,12 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(404, w, r)
 		return
 	}
+	id--
 	if id < 0 || id > len(Artist) {
 		ErrorHandler(400, w, r)
 		return
 	}
+
 	GetArtistData()
 	GetRelationData()
 	artists := ArtistDetails{
